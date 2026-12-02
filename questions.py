@@ -1,4 +1,4 @@
-"""Édition du 2 décembre 2026 : 14 manches, sondages 2020–2026.
+"""Édition du 2 décembre 2026 : 22 questions, sondages 2020–2026.
 Les points reprennent les pourcentages publiés, sans normalisation.
 Six réponses retenues par manche ; les éventuels ex æquo à la limite sont documentés.
 Les intitulés courts et synonymes sont adaptés au format du jeu.
@@ -132,4 +132,73 @@ six_boards = [
         ("Darroze", 15, "helene darroze|hélène darroze"),
     ]),
 ]
+
+# Questions supplémentaires : les indices des anciennes manches restent inchangés.
+six_boards.extend([
+    board("Quels sujets provoquent le plus de disputes dans les couples ?", ("A2Micile / BuzzPress · octobre 2026 · 2 817 répondants ayant vécu en couple · trois réponses maximum", "https://www.espacedatapresse.com/fil_datapresse/consultation_cp.jsp?idcp=2910594"), [
+        ("Ménage", 49, "rangement|corvees|taches menageres|repartition des taches"),
+        ("Argent", 47, "budget|depenses|finances"),
+        ("Enfants", 33, "education|education des enfants"),
+        ("Temps", 27, "manque de temps|temps passe ensemble"),
+        ("Écrans", 25, "telephone|portable|reseaux sociaux|ecran"),
+        ("Jalousie", 22, "fidelite|infidelite|confiance"),
+    ]),
+    board("À part leur besoin naturel, que font les Français aux toilettes ?", ("OpinionWay / La Compagnie des Déboucheurs · septembre 2023 · 1 026 adultes · p. 9", "https://www.opinion-way.com/wp-content/uploads/2025/01/OpinionWay-pour-La-Compagnie-des-Deboucheurs-Les-Francais-et-les-toilettes-Septembre-2023.pdf#page=9"), [
+        ("Penser", 41, "rever|penser a tout et a rien|songer"),
+        ("Internet", 27, "surfer|naviguer sur internet|web"),
+        ("Lire", 20, "lecture|livre|journal|magazine"),
+        ("Messages", 19, "sms|mail|mails|repondre aux messages"),
+        ("Réseaux-sociaux", 17, "reseaux sociaux|tiktok|instagram|facebook|scroller"),
+        ("Planifier", 14, "programme de la journee|organiser sa journee|preparer sa journee"),
+    ]),
+    board("À part dormir, quelles activités les Français pratiquent-ils dans leur lit ?", ("OpinionWay / Parlons Literie · février 2026 · 1 035 adultes · proches retenus à égalité avec travail (10 %)", "https://parlonsliterie.com/etudes/les-francais-et-leur-lit/"), [
+        ("Lecture", 51, "lire|livre|bouquin"),
+        ("Séries", 43, "films|film|serie|television|netflix"),
+        ("Réseaux-sociaux", 40, "reseaux sociaux|facebook|tiktok|instagram"),
+        ("Appels", 25, "telephoner|telephone|appeler"),
+        ("Animaux", 18, "animal|chien|chat|dormir avec son animal"),
+        ("Proches", 10, "famille|amis|enfants|passer du temps avec ses proches"),
+    ]),
+    board("Quelles activités les Franciliens souhaitaient-ils faire pendant leurs vacances d’été 2024 ?", ("Enquête Salon Mondial du tourisme · 2024 · vacanciers franciliens", "https://www.infotravel.fr/actualites/enquete-les-vacances-des-franciliens-en-2024/"), [
+        ("Culture", 51, "activites culturelles|visite culturelle|musee|musees"),
+        ("Gastronomie", 49, "manger|cuisine locale|gastronomie locale"),
+        ("Nature", 34, "observer la nature|observation de la nature"),
+        ("Randonnée", 32, "rando|marcher"),
+        ("Plage", 32, "aller a la plage|bord de mer"),
+        ("Parcs", 31, "parc national|reserve naturelle|parcs nationaux"),
+    ]),
+    board("Quelles pâtisseries les Français préfèrent-ils ?", ("OpinionWay / Salon de la Pâtisserie · mai 2023 · 1 024 adultes · p. 10 · total des citations", "https://www.opinion-way.com/wp-content/uploads/2025/01/OpinionWay-pour-le-Salon-de-la-patisserie-Les-Francais-et-la-patisserie-Mai-2023.pdf#page=10"), [
+        ("Tarte", 40, "tarte aux fruits|tarte aux pommes|tarte au citron|tarte aux fraises"),
+        ("Fraisier", 40, "fraisiers"),
+        ("Éclair", 36, "religieuse|eclairs|religieuses"),
+        ("Mille-feuille", 31, "mille feuille|millefeuille"),
+        ("Flan", 30, "flan patissier|flan parisien"),
+        ("Paris-Brest", 30, "paris brest"),
+    ]),
+    board("Que prennent généralement les Français qui mangent un petit-déjeuner ?", ("Odoxa / Ferrero · septembre 2023 · personnes prenant un petit-déjeuner · p. 16", "https://www.odoxa.fr/wp-content/uploads/2023/09/Odoxa-pour-Ferrero-Les-Francais-et-le-petit-dejeuner.pdf#page=16"), [
+        ("Boisson-chaude", 74, "cafe|the|chocolat chaud|boisson chaude"),
+        ("Tartines", 62, "pain|baguette|brioche|tartine"),
+        ("Laitage", 39, "produit laitier|lait|yaourt|fromage blanc"),
+        ("Jus", 32, "jus de fruit|jus de fruits|jus orange"),
+        ("Viennoiseries", 24, "viennoiserie|croissant|pain au chocolat|chocolatine"),
+        ("Fruits", 22, "fruit|fruit frais|fruits secs"),
+    ]),
+    board("Quels plats salés les Français mangent-ils habituellement à l’extérieur ou en livraison ?", ("Speak Snacking 2025 / Strateg’eat · 2025 · p. 30", "https://www.snackshow.com/content/dam/sitebuilder/ref/sandwich-and-parizza/pdf/2025/Speak-Snacking-2025.pdf.coredownload.425688328.pdf#page=30"), [
+        ("Pizza", 46, "pizzas"),
+        ("Burger", 31, "hamburger|cheeseburger|burgers"),
+        ("Sandwich", 28, "sandwichs|sandwiches"),
+        ("Traditionnel", 27, "plat traditionnel|plats traditionnels"),
+        ("Kebab", 24, "kebabs|grec"),
+        ("Salade", 23, "salades|salade composee"),
+    ]),
+    board("Quels encas sucrés les Français consomment-ils habituellement à l’extérieur ou en livraison ?", ("Speak Snacking 2025 / Strateg’eat · 2025 · p. 32 · hors aucun en particulier", "https://www.snackshow.com/content/dam/sitebuilder/ref/sandwich-and-parizza/pdf/2025/Speak-Snacking-2025.pdf.coredownload.425688328.pdf#page=32"), [
+        ("Chocolatine", 33, "pain au chocolat|pains au chocolat|chocolatines"),
+        ("Croissant", 31, "croissants"),
+        ("Crêpe", 22, "crepes"),
+        ("Cookie", 21, "cookies"),
+        ("Fruit", 21, "fruits"),
+        ("Flan", 21, "flan patissier"),
+    ]),
+])
+
 boards = six_boards
