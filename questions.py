@@ -1,13 +1,9 @@
-"""14 manches variées pour l'édition du 24 novembre 2026.
-Chaque réponse provient d'un tableau de sondage réellement publié et conserve
-son pourcentage d'origine. La formulation affichée tient en un seul mot.
-Certaines études sont anciennes : l'année et le public interrogé sont indiqués
-dans la source. Le classement n'est PAS présenté comme une tendance actuelle.
-
-Le panneau de régie reste la solution pour accepter une formulation voisine
-qui n'est pas reconnue automatiquement.
+"""Édition du 2 décembre 2026 : 14 manches, sondages 2020–2026.
+Les points reprennent les pourcentages publiés, sans normalisation.
+Six réponses retenues par manche ; les éventuels ex æquo à la limite sont documentés.
+Les intitulés courts et synonymes sont adaptés au format du jeu.
 """
-BANK_VERSION = "2026-11-24-v5"
+BANK_VERSION = "2026-12-02-v6"
 
 def board(question, source, rows):
     if len(rows) != 6:
@@ -22,164 +18,118 @@ def board(question, source, rows):
         raise ValueError("Classement décroissant obligatoire")
     return dict(question=question,source=source,rows=rows)
 
-lecture_2025 = (
-    "Ipsos / Centre national du livre · janvier 2025 · 1 001 personnes · p. 34, 48, 70",
-    "https://www.ipsos.com/sites/default/files/ct/news/documents/2025-04/ipsos-cnl-francais-lecture-2025-rapport-complet.pdf"
-)
-sorties_2024 = (
-    "Ipsos pour Maxi · janvier 2024 · femmes interrogées · p. 22",
-    "https://www.ipsos.com/sites/default/files/ct/news/documents/2024-02/Ipsos-Maxi-ce-que-veulent-vraiment-les-francaises-janvier-2024-web.pdf"
-)
-alimentation_1989 = (
-    "Ipsos · habitudes alimentaires · 1989 · 1 000 adultes",
-    "https://www.ipsos.com/fr-fr/les-habitudes-alimentaires-des-francais"
-)
-voisinage_2000 = (
-    "CSA pour Zurban · 2000 · 500 adultes parisiens · sous-total souvent/de temps en temps",
-    "https://www.ipsos.com/fr-fr/les-relations-de-voisinage"
-)
-dimanche_1999 = (
-    "Sofres pour Pèlerin · décembre 1999 · 1 000 adultes · sans les visites aux proches",
-    "https://www.ipsos.com/fr-fr/la-perception-de-la-journee-du-dimanche"
-)
-loisirs_1987 = (
-    "Ipsos · temps libre et loisirs · janvier 1987 · 300 foyers",
-    "https://www.ipsos.com/fr-fr/temps-libre-sport-et-loisirs"
-)
-jeunes_1990 = (
-    "Ipsos · goûts des jeunes · juillet 1990 · modes de transport, question 25",
-    "https://www.ipsos.com/fr-fr/les-gouts-des-jeunes"
-)
-
 six_boards = [
-    board("Quand on a du temps libre, que fait-on le plus souvent ?", lecture_2025, [
-        ("Musique", 91, "ecouter de la musique|écouter musique|chansons|chanson"),
-        ("Messages", 88, "appels|appel|telephone|téléphone|sms|whatsapp|messenger|discuter a distance|contacter des proches"),
-        ("Sorties", 81, "sortie|amis|sortir avec des amis|sortir"),
-        ("Internet", 80, "web|surfer sur internet|navigation internet|naviguer"),
-        ("Séries", 72, "serie|series|streaming|netflix|films|film|plateformes"),
-        ("Télévision", 70, "tele|télé|tv|televiseur|regarder la tele"),
+    board("Que font le plus souvent les Français lorsqu’ils séjournent au bord de la mer ?", ("Ipsos / CNDP · novembre 2023 · personnes qui vont à la mer · p. 51", "https://www.debatpublic.fr/sites/default/files/2023-12/Resultats-enquete-IPSOS-Les-Francais-et-la-mer-Version-longue.pdf#page=51"), [
+        ("Promenade", 74, "balade|marcher|se promener|promenade sur la plage"),
+        ("Baignade", 55, "nager|se baigner|natation"),
+        ("Repos", 53, "bronzer|bronzage|farniente|se reposer"),
+        ("Gastronomie", 35, "manger des fruits de mer|fruits de mer|poisson|manger du poisson"),
+        ("Pêche", 9, "pecher|pêcher"),
+        ("Nautisme", 7, "sports nautiques|sport nautique|plaisance|voile|jet ski|kayak"),
     ]),
-    board("Quelles cuisines du monde sont appréciées ?", alimentation_1989, [
-        ("Italienne", 66, "italien|italie|cuisine italienne"),
-        ("Marocaine", 51, "marocain|maroc|cuisine marocaine"),
-        ("Chinoise", 35, "chinois|chine|cuisine chinoise"),
-        ("Vietnamienne", 32, "vietnamien|vietnam|cuisine vietnamienne"),
-        ("Grecque", 20, "grec|grece|grèce|cuisine grecque"),
-        ("Indienne", 17, "indien|inde|cuisine indienne"),
+    board("Quel cadeau de Noël ferait le plus plaisir aux Français ?", ("YouGov / Femina · novembre 2020 · 1 002 adultes", "https://www.femina.fr/article/quel-est-le-cadeau-de-noel-qui-plairait-le-plus-aux-francais"), [
+        ("Argent", 29, "cash|billets|especes|espèces"),
+        ("Voyage", 25, "vacances|sejour|séjour"),
+        ("Parfum", 22, "parfums|eau de toilette"),
+        ("High-tech", 21, "produit high tech|technologie|electronique|smartphone|telephone"),
+        ("Carte-cadeau", 19, "bon cadeau|cheque cadeau|chèque cadeau|carte cadeau"),
+        ("Vêtement", 16, "vetements|habits|habit|pull|tee shirt"),
     ]),
-    board("Quels aliments ou boissons cherche-t-on parfois à limiter ?", alimentation_1989, [
-        ("Sauce", 44, "sauces|plats en sauce|plat en sauce"),
-        ("Vin", 43, "vins|alcool de raisin"),
-        ("Sucre", 42, "sucres|produits sucres|sucré"),
-        ("Conserves", 28, "conserve|boites de conserve|boîtes"),
-        ("Beurre", 28, "matiere grasse|beurres"),
-        ("Frites", 27, "frite|friture|pommes frites"),
+    board("Quels sont les parfums de glace préférés des Français ?", ("YouGov · juillet 2021 · 1 021 adultes", "https://yougov.com/fr-fr/articles/37025-les-francais-et-les-glaces"), [
+        ("Vanille", 15, "glace vanille"),
+        ("Chocolat", 12, "choco|glace chocolat"),
+        ("Caramel", 9, "caramel beurre sale|caramel sale"),
+        ("Pistache", 7, "pistaches"),
+        ("Café", 7, "cafe|moka"),
+        ("Citron", 5, "sorbet citron"),
     ]),
-    board("Quelles choses fait-on parfois avec ses voisins ?", voisinage_2000, [
-        ("Discuter", 60, "parler|conversation|papoter|discuter sur le palier|bavarder"),
-        ("Dépanner", 27, "depanner|prêter|preter|emprunter|du sucre|echanger des produits"),
-        ("Arroser", 16, "arroser plantes|plantes|garder animaux|animaux|surveiller animaux"),
-        ("Apéro", 16, "apero|apéro|aperitif|apéritif|boire un verre"),
-        ("Dîner", 10, "diner|manger|repas|dejeuner chez les voisins"),
-        ("Enfants", 9, "garder les enfants|garde enfants|baby sitting|baby-sitting"),
+    board("Quels sports intéressent le plus les Français ?", ("Sociovision / Amaury Médias · 2023 · 1 500 personnes · rapport Afdas p. 184 · 6 réponses retenues, athlétisme ex æquo à 25 %", "https://observatoires.afdas.com/sites/default/files/document-ressource/Rapport%20prospectif%20intersectoriel%20Horizon%202035%20Sociovision%20Afdas.pdf#page=184"), [
+        ("Football", 42, "foot|soccer"),
+        ("Rugby", 37, "rugby a quinze"),
+        ("Tennis", 32, "tennis sur gazon"),
+        ("Vélo", 28, "cyclisme|vtt|bicyclette"),
+        ("Natation", 27, "nage|nager"),
+        ("Randonnée", 25, "rando|trek|marche"),
     ]),
-    board("Quelles sorties font le plus plaisir aux femmes interrogées ?", sorties_2024, [
-        ("Restaurant", 58, "resto|aller au restaurant|restaurant"),
-        ("Balade", 58, "promenade|se promener|marcher|promener|balades"),
-        ("Shopping", 31, "magasins|boutiques|courses en ville|faire les boutiques"),
-        ("Cinéma", 27, "cinema|cine|ciné|film en salle"),
-        ("Sport", 26, "sport en plein air|velo|vélo|randonnée|randonnee"),
-        ("Spectacle", 22, "theatre|théâtre|comedie musicale|comédie musicale|spectacles"),
+    board("Quand leur valise est pleine, quels objets les Français regrettent-ils le plus de laisser à la maison ?", ("OpinionWay / Amazon · juin 2025 · 1 018 personnes · p. 27 · sport et matériel de plage ex æquo à 12 %, sport retenu", "https://www.opinion-way.com/wp-content/uploads/2025/07/OpinionWay-pour-Amazon-Les-Francais-et-leurs-bagages-pour-lete-Juin-2025.pdf#page=27"), [
+        ("Vêtements", 32, "habits|pull|vetement de pluie|pulls"),
+        ("Chaussures", 24, "baskets|sandales|tongs|chaussure"),
+        ("Livres", 22, "livre|magazine|magazines|bouquin"),
+        ("Accessoires", 14, "accessoires de mode|chapeau|bijoux|sac a main"),
+        ("Électronique", 13, "appareils electroniques|ordinateur|tablette|chargeur|chargeurs"),
+        ("Sport", 12, "equipement sportif|palmes|raquettes|masque de plongee"),
     ]),
-    board("Qu'est-ce qui donne envie d'acheter un livre ?", lecture_2025, [
-        ("Proches", 87, "proche|ami|amis|recommandation|conseil d un ami|avis d un proche"),
-        ("Résumé", 85, "resume|quatrieme de couverture|4e de couverture|synopsis"),
-        ("Auteur", 84, "ecrivain|écrivain|auteur connu|auteur favori"),
-        ("Libraire", 64, "libraires|conseil du libraire|vendeur en librairie"),
-        ("Critique", 62, "journaliste|critique litteraire|presse|article de journal|radio"),
-        ("Titre", 59, "nom du livre|titre du livre"),
+    board("Quelles tâches ménagères les Français préfèrent-ils faire ?", ("Poll&Roll / Briochin · janvier 2024 · 800 adultes · p. 14", "https://e-publication.adocom-digital.fr/Harris-Briochin/2024/DP%20BRIOCHIN_Conf%20de%20presse_2fev24_val.pdf#page=14"), [
+        ("Aspirateur", 22, "aspirer|passer aspirateur"),
+        ("Rangement", 22, "ranger|mettre en ordre"),
+        ("Linge", 17, "lessive|laver le linge|repasser|repassage"),
+        ("Vaisselle", 11, "laver la vaisselle|faire la vaisselle"),
+        ("Cuisine", 7, "nettoyer la cuisine|laver la cuisine"),
+        ("Sols", 7, "nettoyer les sols|laver le sol|serpilliere|serpillere"),
     ]),
-    board("Quels types de livres lit-on ?", lecture_2025, [
-        ("Pratique", 52, "loisirs|livre pratique|livres pratiques|cuisine|bricolage|jardinage"),
-        ("Histoire", 46, "historique|livres d histoire|livre sur l histoire"),
-        ("BD", 43, "bande dessinee|bande dessinée|bandes dessinées|bd|album"),
-        ("Policier", 37, "polars|polar|enquete|enquête|espionnage|thriller"),
-        ("Art", 35, "beaux livres|photographie|livre d art|livre sur l art"),
-        ("Science", 35, "scientifique|sciences|technique|professionnel"),
+    board("Si une aide ménagère leur libérait deux à trois heures par semaine, que feraient les Français interrogés ?", ("Domaliance · septembre 2026 · enquête auprès de 3 102 personnes", "https://www.espacedatapresse.com/fil_datapresse/consultation_cp.jsp?idcp=2909917"), [
+        ("Proches", 30, "famille|amis|enfants|passer du temps en famille"),
+        ("Repos", 20, "dormir|se reposer|ne rien faire|sieste"),
+        ("Sport", 14, "prendre soin de soi|faire du sport|fitness"),
+        ("Corvées", 14, "taches domestiques|administratif|paperasse|menage"),
+        ("Loisirs", 10, "passions|hobby|activites de loisirs"),
+        ("Sorties", 5, "sortir|faire des sorties"),
     ]),
-    board("Quels moyens de transport les jeunes citaient-ils en 1990 ?", jeunes_1990, [
-        ("Voiture", 49, "auto|automobile|en voiture"),
-        ("Moto", 8, "motocyclette|motocycle"),
-        ("Bus", 8, "autobus|en bus"),
-        ("Train", 6, "sncf|tgv|en train"),
-        ("Mobylette", 6, "cyclomoteur|mob|50cc"),
-        ("Métro", 5, "metro|en metro|subway"),
+    board("À quels jeux de société ou de construction les joueurs français ont-ils le plus joué ?", ("Kantar Media TGI France 2026R1 · base : joueurs des 12 derniers mois · p. 29", "https://www.veillemag.com/attachment/2872346/#page=29"), [
+        ("Uno", 39, "jeu uno"),
+        ("Monopoly", 34, "monopoli"),
+        ("Scrabble", 29, "jeu scrabble"),
+        ("1000-Bornes", 28, "1000 bornes|mille bornes|1000borne|1000 bornes jeu"),
+        ("Skyjo", 25, "sky jo"),
+        ("Lego", 21, "legos|jeu de construction lego"),
     ]),
-    board("Le dimanche, que fait-on à part rendre visite à des proches ?", dimanche_1999, [
-        ("Promenade", 55, "balade|se promener|marcher|sortir marcher"),
-        ("Télévision", 43, "tele|télé|tv|regarder la tele"),
-        ("Cuisine", 38, "cuisiner|manger|restaurant|preparer un repas"),
-        ("Jardinage", 36, "jardiner|jardin|bricoler|bricolage"),
-        ("Lecture", 36, "lire|livres|musique|ecouter de la musique"),
-        ("Flâner", 35, "flaner|rester chez soi|trainer a la maison|traîner|ne rien faire"),
+    board("Qu’ont déjà fait les propriétaires français pour faire plaisir ou s’occuper de leur animal ?", ("CRÉDOC / SAF · mars 2026 · 1 440 propriétaires · p. 12 · travail retenu parmi les ex æquo à 7 %", "https://saf.fr/wp-content/uploads/2026/04/20260424_SAF_CREDOC_obseques_animaliers-presentation.pdf#page=12"), [
+        ("Jouets", 42, "jouet|jeux|acheter des jouets|jeux de stimulation"),
+        ("Cadeaux", 34, "cadeau|cadeau de noel|offrir un cadeau"),
+        ("Compagnie", 21, "pet sitter|garde|faire garder|tenir compagnie|dog sitter"),
+        ("Toilettage", 18, "toiletteur|toiletter|faire toiletter"),
+        ("Vêtements", 10, "habit|habits|accessoires de mode|manteau"),
+        ("Travail", 7, "bureau|emmener au travail"),
     ]),
-    board("Avec plus de temps libre, que voudrait-on faire ?", loisirs_1987, [
-        ("Voyager", 42, "voyage|vacances|partir en voyage"),
-        ("Sport", 21, "faire du sport|exercice|sportif"),
-        ("Culture", 18, "se cultiver|apprendre|culture generale|lire pour apprendre"),
-        ("Art", 12, "artistique|peinture|dessin|musique artistique"),
-        ("Artisanat", 5, "manuel|travail manuel|artisan|atelier"),
-        ("Technologie", 3, "technologies|informatique|technique nouvelle|nouvelles technologies"),
+    board("Quels critères comptent le plus pour les Français quand ils choisissent un restaurant ?", ("Ipsos bva · mars 2026 · 1 000 adultes · p. 16", "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-03/Enqu%C3%AAte%20Ipsos%20bva%20les%20Fran%C3%A7ais%20et%20la%20gastronomie%202026.pdf#page=16"), [
+        ("Qualité-prix", 74, "rapport qualite prix|prix|tarif|budget|rapport prix qualite"),
+        ("Saveurs", 67, "qualite culinaire|qualite des plats|gout|cuisine|qualite des produits"),
+        ("Service", 41, "accueil|personnel|serveur|amabilite"),
+        ("Ambiance", 36, "cadre|decoration|atmosphere"),
+        ("Proximité", 30, "distance|localisation|proche|emplacement"),
+        ("Écologie", 8, "environnement|circuits courts|zero dechet|ecologique"),
     ]),
-    # Ipsos, octobre 1989 : préférences de destination pour les vacances d'été
-    # Question 2, classement des citations, choix multiple.
-    board("Dans quels endroits rêvait-on de passer ses vacances d'été en 1989 ?",
-          ("Ipsos · octobre 1989 · destinations estivales, Q2, total des citations",
-           "https://www.ipsos.com/fr-fr/les-vacances-dete-et-dhiver"), [
-        ("États-Unis", 26, "etats unis|etats-unis|usa|amerique|amérique"),
-        ("Grèce", 24, "grece|grecque|grêce"),
-        ("France", 22, "francais|française"),
-        ("Italie", 18, "italien|italienne"),
-        ("Espagne", 16, "espagnol|espagnole"),
-        ("Antilles", 12, "antille|caraibes|caraïbes"),
+    board("Quels réseaux sociaux les Français consultent-ils le plus chaque jour ?", ("Sociovision · Observatoire France 2025 · 2 200 personnes âgées de 15 à 74 ans · p. 225", "https://observatoires.afdas.com/sites/default/files/document-ressource/Rapport%20prospectif%20intersectoriel%20Horizon%202035%20Sociovision%20Afdas.pdf#page=225"), [
+        ("Facebook", 58, "fb"),
+        ("Instagram", 42, "insta|ig"),
+        ("YouTube", 32, "you tube|yt"),
+        ("Snapchat", 25, "snap"),
+        ("TikTok", 23, "tik tok|tiktok"),
+        ("X", 11, "twitter|x twitter"),
     ]),
-    # Ipsos, avril 1987 : raisons pour lesquelles on va voir un film
-    # Question 5, six premières réponses citées.
-    board("Qu'est-ce qui donne envie d'aller voir un film au cinéma ?",
-          ("Ipsos · avril 1987 · raisons de voir un film, Q5",
-           "https://www.ipsos.com/fr-fr/le-cinema-pourquoi-y-va-t"), [
-        ("Histoire", 69, "sujet|scenario|scénario|synopsis|intrigue|histoire du film"),
-        ("Acteurs", 45, "acteur|actrice|vedettes|star|stars|casting"),
-        ("Amis", 37, "ami|proches|bouche a oreille|conseil|conversation"),
-        ("Télévision", 28, "tv|tele|télé|emission tv|émission télé|emissions tele"),
-        ("Critiques", 23, "critique|presse|journaux|avis des critiques"),
-        ("Récompenses", 17, "recompenses|recompense|prix|oscar|césar|cesar|palmares|palmarès"),
+    board("Quels plats régionaux les vacanciers français voudraient-ils absolument goûter en France ?", ("Ifop / Airbnb · 2025 · vacanciers en France · réponses spontanées · p. 17", "https://news.airbnb.com/wp-content/uploads/sites/4/2025/10/121821-Les-Francais-et-le-tourisme-gastronomique-Presentation-pour-publication.pdf#page=17"), [
+        ("Cassoulet", 14, "cassoulet toulousain"),
+        ("Choucroute", 14, "choucroute garnie|choucroute alsacienne"),
+        ("Bouillabaisse", 10, "bouillabaisse marseillaise"),
+        ("Aligot", 7, "aligot de aubrac"),
+        ("Galette", 7, "galettes|galette bretonne|galette de sarrasin"),
+        ("Fondue", 6, "fondue savoyarde|fondue au fromage"),
     ]),
-    # Ipsos, octobre 1986 : instruments pratiqués par les jeunes interrogés,
-    # parmi ceux qui déclaraient jouer d'un instrument, Q11.
-    board("Quels instruments jouaient les jeunes interrogés ?",
-          ("Ipsos · octobre 1986 · musiciens parmi les jeunes interrogés, Q11",
-           "https://www.ipsos.com/fr-fr/musique-ce-que-les-jeunes-ecoutent-et-pratiquent"), [
-        ("Piano", 30, "pianoforte|clavier"),
-        ("Flûte", 27, "flute|flute a bec|flûte traversière"),
-        ("Guitare", 13, "guitares|basse|guitare basse"),
-        ("Synthétiseur", 6, "synthetiseur|synthé|synthe|synthesizer"),
-        ("Violon", 5, "violons"),
-        ("Saxophone", 3, "saxo|saxophones"),
+    board("Quelles tâches du quotidien les Français interrogés refusent-ils le plus de déléguer, même s’ils en ont les moyens ?", ("Domaliance · septembre 2026 · enquête auprès de 3 102 personnes", "https://www.espacedatapresse.com/fil_datapresse/consultation_cp.jsp?idcp=2909917"), [
+        ("Cuisine", 13, "cuisiner|preparer les repas|faire a manger"),
+        ("Budget", 13, "administratif|gerer le budget|comptes|papiers"),
+        ("Courses", 11, "faire les courses|achats alimentaires"),
+        ("Coucher", 10, "coucher les enfants|histoire du soir|calins"),
+        ("Ménage", 10, "nettoyer|faire le menage|nettoyage"),
+        ("Devoirs", 9, "suivi scolaire|aider aux devoirs"),
     ]),
-    # Ipsos, nov. 1990 : inventions et évolutions techniques jugées
-    # importantes sur les vingt années précédentes, Q3.
-    board("En 1990, quelles innovations techniques étaient jugées importantes ?",
-          ("Ipsos · novembre 1990 · inventions et technologies, Q3",
-           "https://www.ipsos.com/fr-fr/les-evenements-les-plus-importants-des-20-dernieres-annees"), [
-        ("Ordinateur", 64, "pc|ordinateur personnel|micro ordinateur|micro-ordinateur|ordinateur de bureau"),
-        ("Minitel", 43, "3615|minitels"),
-        ("Téléphone", 41, "telephone|telephones|tel|téléphones"),
-        ("Micro-ondes", 35, "micro ondes|microonde|four micro ondes|four micro-ondes"),
-        ("Calculatrice", 27, "calculette|calculatrice de poche|calculatrices"),
-        ("Magnétoscope", 27, "magnetoscope|vhs|video|vidéo"),
+    board("Quels chefs cuisiniers les Français ayant un avis préfèrent-ils ?", ("Ipsos bva · mars 2026 · 765 répondants ayant un avis · p. 8", "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-03/Enqu%C3%AAte%20Ipsos%20bva%20les%20Fran%C3%A7ais%20et%20la%20gastronomie%202026.pdf#page=8"), [
+        ("Etchebest", 47, "philippe etchebest|chef etchebest"),
+        ("Lignac", 46, "cyril lignac|chef lignac"),
+        ("Ducasse", 27, "alain ducasse|chef ducasse"),
+        ("Marx", 19, "thierry marx|chef marx"),
+        ("Pic", 16, "anne sophie pic|anne-sophie pic"),
+        ("Darroze", 15, "helene darroze|hélène darroze"),
     ]),
-
 ]
 boards = six_boards
