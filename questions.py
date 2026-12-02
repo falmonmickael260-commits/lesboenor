@@ -1,4 +1,4 @@
-"""Édition du 2 décembre 2026 : 22 questions, sondages 2020–2026.
+"""Édition du 2 décembre 2026 : 40 questions, sondages 2020–2026.
 Les points reprennent les pourcentages publiés, sans normalisation.
 Six réponses retenues par manche ; les éventuels ex æquo à la limite sont documentés.
 Les intitulés courts et synonymes sont adaptés au format du jeu.
@@ -198,6 +198,155 @@ six_boards.extend([
         ("Cookie", 21, "cookies"),
         ("Fruit", 21, "fruits"),
         ("Flan", 21, "flan patissier"),
+    ]),
+])
+
+
+# Réserve supplémentaire : 18 questions, sans modifier les indices existants.
+six_boards.extend([
+    board("Quels genres de films les Français préfèrent-ils ?", ("Ipsos / CESI · février 2025 · p. 6", "https://www.cesi.fr/wp-content/uploads/2025/03/Ipsos-CESI_Cesars_2025_francais_et_cinema_28_fev_2025.pdf#page=6"), [
+        ("Comédie", 53, "comedies|humour|film comique"),
+        ("Action", 48, "aventure|action aventure|film action"),
+        ("Thriller", 32, "thrillers|suspense"),
+        ("Science-fiction", 31, "science fiction|sf"),
+        ("Drame", 22, "drames|dramatique"),
+        ("Romance", 16, "romantique|film romantique|amour"),
+    ]),
+    board("Quels styles de musique les Français aiment-ils écouter ?", ("Verian / Crédit Mutuel · avril 2025 · 2 001 répondants · p. 27", "https://www2.creditmutuel.com/partage/fr/CNCM/telechargements/communique-de-presse/resultat-barometre-credit-mutuel-musique-vie-francais-2025.pdf#page=27"), [
+        ("Variété", 50, "variete francaise|chanson francaise|varietes"),
+        ("Pop", 34, "pop music"),
+        ("Rock", 30, "rock and roll"),
+        ("Classique", 16, "musique classique"),
+        ("Disco", 15, "disco funk"),
+        ("Rap", 14, "hip hop|hip-hop"),
+    ]),
+    board("Quels cadeaux d’occasion les Français ayant déjà offert de la seconde main ont-ils offerts ?", ("Ifop / Leboncoin · 2024 · base : personnes ayant déjà offert un cadeau d’occasion", "https://www.ifopgroup.com/?p=75187"), [
+        ("Livres", 57, "livre|bouquins"),
+        ("Jouets", 54, "jouet|jeux"),
+        ("Vêtements", 48, "vetement|habits"),
+        ("Décoration", 34, "deco|objet decoratif"),
+        ("Bijoux", 22, "bijou|collier|bracelet"),
+        ("Électroménager", 19, "appareil electromenager"),
+    ]),
+    board("Quels types de loisirs les Français pratiquent-ils ?", ("OpinionWay / Wecandoo · juillet 2024 · 1 026 adultes · p. 7", "https://www.opinion-way.com/wp-content/uploads/2025/04/OpinionWay-pour-Wecandoo-Les-Francais-et-les-loisirs-Juillet-2024.pdf#page=7"), [
+        ("Cuisine", 61, "cuisiner|patisserie"),
+        ("Écrans", 61, "television|tv|jeux video|internet"),
+        ("Culture", 58, "loisirs culturels"),
+        ("Sport", 57, "activite sportive"),
+        ("Art", 37, "activite artistique|arts"),
+        ("Bricolage", 34, "diy|activites manuelles|loisirs creatifs"),
+    ]),
+    board("Quels moyens de transport les Français prévoient-ils pour leurs vacances ?", ("Ipsos / Alliance France Tourisme · 2025 · 768 vacanciers potentiels · p. 9", "https://www.biscagrandslacs.com/sites/default/files/eck-files/rapport-aft-quelles-vacances-pour-les-francais-en-2025.pdf#page=9"), [
+        ("Voiture", 61, "voiture personnelle|auto|automobile"),
+        ("Avion", 28, "vol"),
+        ("Train", 18, "tgv|ter"),
+        ("Bus", 6, "autocar|car"),
+        ("Location", 5, "voiture de location|louer une voiture"),
+        ("Covoiturage", 4, "blablacar|co voiturage"),
+    ]),
+    board("Où les Français prévoient-ils de dormir lors d’un court séjour ?", ("Ipsos / Alliance France Tourisme · 2025 · p. 11 · catégories regroupées", "https://www.biscagrandslacs.com/sites/default/files/eck-files/rapport-aft-quelles-vacances-pour-les-francais-en-2025.pdf#page=11"), [
+        ("Location", 41, "airbnb|gite|location saisonniere"),
+        ("Hôtel", 31, "hotels"),
+        ("Proches", 22, "amis|famille|chez des amis|residence secondaire"),
+        ("Camping", 18, "camping car|tente|mobil home"),
+        ("Club", 6, "club vacances|village vacances"),
+        ("Habitant", 3, "chez habitant|chez un habitant"),
+    ]),
+    board("Qu’est-ce qui inquiète les Français pendant leurs vacances ?", ("Ipsos / Alliance France Tourisme · 2025 · p. 13", "https://www.biscagrandslacs.com/sites/default/files/eck-files/rapport-aft-quelles-vacances-pour-les-francais-en-2025.pdf#page=13"), [
+        ("Vol", 54, "se faire voler|vols|vol affaires"),
+        ("Logement", 41, "hebergement|probleme logement"),
+        ("Maladie", 41, "sante|malade"),
+        ("Météo", 35, "pluie|mauvais temps"),
+        ("Budget", 21, "argent|depenses"),
+        ("Bagages", 20, "valise perdue|perte bagages|valises"),
+    ]),
+    board("Si leurs vacances étaient offertes, quel type de séjour choisirait-on ?", ("Ipsos / Alliance France Tourisme · 2025 · p. 17", "https://www.biscagrandslacs.com/sites/default/files/eck-files/rapport-aft-quelles-vacances-pour-les-francais-en-2025.pdf#page=17"), [
+        ("Plage", 28, "mer|bord de mer"),
+        ("Nature", 23, "campagne|sejour nature"),
+        ("Croisière", 20, "bateau|croisiere"),
+        ("Antarctique", 7, "pole sud|expedition antarctique"),
+        ("Fête", 7, "faire la fete|festif"),
+        ("Ville", 4, "city trip|sejour urbain"),
+    ]),
+    board("Sur quelles dépenses les Français souhaitent-ils économiser pour l’été ?", ("Enquête dépenses estivales · 2025", "https://www.espacedatapresse.com/fil_datapresse/consultation_cp.jsp?idcp=2904192"), [
+        ("Loisirs", 38, "activites de loisirs"),
+        ("Sorties", 33, "restaurant|restaurants|sorties"),
+        ("Alimentation", 32, "nourriture|courses alimentaires"),
+        ("Vacances", 21, "voyages|sejours"),
+        ("Transports", 17, "transport|essence"),
+        ("Vêtements", 12, "vetement|habits"),
+    ]),
+    board("Quels objets à batterie possèdent les personnes interrogées ?", ("Calyxis / Fondation MAIF · 2024 · p. 11 · répondants de l’étude", "https://www.fondation-maif.fr/up/pj/BON-USAGE-BATTERIES-Resultats-etude-quantitaitve.pdf#page=11"), [
+        ("Téléphone", 99, "portable|smartphone|mobile"),
+        ("Ordinateur", 90, "pc|ordinateur portable"),
+        ("Outils", 73, "perceuse|outillage|visseuse"),
+        ("Tablette", 71, "ipad"),
+        ("Écouteurs", 70, "casque|airpods"),
+        ("Enceinte", 64, "enceinte bluetooth|enceintes"),
+    ]),
+    board("Quels produits les Français préfèrent-ils se faire livrer ?", ("OpinionWay / Shopopop · septembre 2025 · 1 027 adultes · p. 18", "https://www.opinion-way.com/wp-content/uploads/2025/10/OpinionWay-pour-Shopopop-Les-Francais-et-la-livraison-Septembre-2025.pdf#page=18"), [
+        ("Électroménager", 44, "frigo|lave linge|machine a laver"),
+        ("Culture", 41, "livres|jouets|jeux"),
+        ("Vêtements", 35, "habits|vetement"),
+        ("High-tech", 32, "informatique|ordinateur|telephone|high tech"),
+        ("Meubles", 26, "mobilier|decoration"),
+        ("Alimentation", 19, "courses|nourriture|boissons"),
+    ]),
+    board("Pourquoi les Français évitent-ils parfois de se faire livrer ?", ("OpinionWay / Shopopop · septembre 2025 · p. 21", "https://www.opinion-way.com/wp-content/uploads/2025/10/OpinionWay-pour-Shopopop-Les-Francais-et-la-livraison-Septembre-2025.pdf#page=21"), [
+        ("Voir", 58, "voir le produit|essayer|toucher"),
+        ("Prix", 53, "frais de livraison|cout|cher"),
+        ("Casse", 31, "produit abime|dommage|casse"),
+        ("Retours", 21, "retour|renvoyer|remboursement"),
+        ("Accès", 17, "contraintes logistiques|acces livraison"),
+        ("Écologie", 14, "environnement|pollution|impact ecologique"),
+    ]),
+    board("Quels critères comptent pour vivre dans une ville agréable ?", ("OpinionWay / Villes et Villages où il fait bon vivre · octobre 2025 · 1 014 adultes · p. 6", "https://www.opinion-way.com/wp-content/uploads/2026/02/OpinionWay-pour-Villes-et-Villages-ou-il-fait-bon-vivre-Les-Francais-et-les-criteres-dune-ville-ou-il-fait-bon-vivre-Octobre-2025.pdf#page=6"), [
+        ("Cadre-de-vie", 80, "cadre de vie|qualite de vie"),
+        ("Sécurité", 74, "securite"),
+        ("Santé", 50, "medecin|hopital|soins"),
+        ("Commerces", 47, "magasins|commerce"),
+        ("Transports", 46, "transport|bus|metro"),
+        ("Environnement", 37, "ecologie|espaces verts"),
+    ]),
+    board("Quels équipements possèdent les Français qui ont un espace extérieur ?", ("Franfinance · janvier 2026 · base : personnes disposant d’un extérieur", "https://franfinance.com/les-francais-et-leur-jardin-la-nouvelle-etude-du-barhometre-franfinance/"), [
+        ("Barbecue", 67, "plancha|bbq"),
+        ("Salon", 65, "salon de jardin|mobilier de jardin"),
+        ("Transat", 55, "chaise longue|bain de soleil"),
+        ("Compost", 47, "composteur"),
+        ("Potager", 40, "jardin potager"),
+        ("Abri", 29, "abri de jardin|cabane"),
+    ]),
+    board("Par quels moyens les Français écoutent-ils de la musique ?", ("Verian / Crédit Mutuel · avril 2025 · p. 18", "https://www2.creditmutuel.com/partage/fr/CNCM/telechargements/communique-de-presse/resultat-barometre-credit-mutuel-musique-vie-francais-2025.pdf#page=18"), [
+        ("Radio", 71, "poste radio"),
+        ("CD", 49, "vinyle|mp3|disque|cds"),
+        ("Streaming-gratuit", 48, "streaming gratuit|musique gratuite en ligne"),
+        ("Émissions", 40, "emission musicale|emissions musicales tele"),
+        ("Clips", 34, "clip tele|clips tv|chaine musicale"),
+        ("Streaming-payant", 32, "streaming payant|abonnement musical"),
+    ]),
+    board("Quelles plateformes les abonnés français au streaming musical payant utilisent-ils ?", ("Verian / Crédit Mutuel · avril 2025 · 634 utilisateurs payants · p. 20 · Qobuz retenu à égalité avec Tidal", "https://www2.creditmutuel.com/partage/fr/CNCM/telechargements/communique-de-presse/resultat-barometre-credit-mutuel-musique-vie-francais-2025.pdf#page=20"), [
+        ("Spotify", 48, "spotify premium"),
+        ("Deezer", 33, "deezer premium"),
+        ("YouTube", 22, "youtube music|youtube premium"),
+        ("Amazon", 22, "amazon music|amazon music unlimited"),
+        ("Apple", 13, "apple music"),
+        ("Qobuz", 4, "qobuz"),
+    ]),
+    board("Quelles émissions ou radios sont citées parmi les préférées pour la musique ?", ("Verian / Crédit Mutuel · avril 2025 · p. 23 · sélection des émissions et radios citées", "https://www2.creditmutuel.com/partage/fr/CNCM/telechargements/communique-de-presse/resultat-barometre-credit-mutuel-musique-vie-francais-2025.pdf#page=23"), [
+        ("The-Voice", 8, "the voice|voice"),
+        ("NRJ", 6, "energie|nrj radio"),
+        ("Taratata", 5, "tara tata"),
+        ("Nostalgie", 4, "radio nostalgie"),
+        ("NOPLP", 4, "n oubliez pas les paroles|noubliez pas les paroles"),
+        ("RTL2", 3, "rtl 2"),
+    ]),
+    board("Comment les Français découvrent-ils de nouvelles musiques ?", ("Verian / Crédit Mutuel · avril 2025 · p. 24 · clips regroupés", "https://www2.creditmutuel.com/partage/fr/CNCM/telechargements/communique-de-presse/resultat-barometre-credit-mutuel-musique-vie-francais-2025.pdf#page=24"), [
+        ("Radio", 55, "radios"),
+        ("Clips", 34, "clip|clips video|clips tv"),
+        ("Proches", 24, "amis|famille|entourage"),
+        ("Émissions", 20, "emission musicale|television"),
+        ("Streaming", 20, "recommandations streaming|playlist"),
+        ("Films", 15, "film|cinema|bande originale"),
     ]),
 ])
 
