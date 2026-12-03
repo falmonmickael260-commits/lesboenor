@@ -113,59 +113,117 @@ def close(a,b):
     return any(long[:i]+long[i+1:]==short for i in range(len(long)))
 # Survey percentages used as points. Only the prompts are sent before the reveal.
 final_questions = [
-    ("Quelle région attire les vacanciers français pour sa gastronomie ? (Ifop, 2025)", "https://news.airbnb.com/wp-content/uploads/sites/4/2025/10/121821-Les-Francais-et-le-tourisme-gastronomique-Presentation-pour-publication.pdf#page=14", [
-        ("Bretagne", 42, "breton"),
-        ("Occitanie", 34, "midi pyrenees|languedoc roussillon"),
-        ("Auvergne-Rhône-Alpes", 32, "auvergne|rhone alpes|aura"),
-        ("Nouvelle-Aquitaine", 27, "aquitaine|limousin|poitou charentes"),
-        ("Grand Est", 27, "alsace|lorraine|champagne ardenne"),
-        ("Normandie", 26, "haute normandie|basse normandie"),
-        ("Provence-Alpes-Côte d’Azur", 26, "paca|provence|cote d azur"),
-        ("Corse", 25, "ile de beaute"),
-        ("Bourgogne-Franche-Comté", 23, "bourgogne|franche comte"),
-        ("Hauts-de-France", 13, "nord pas de calais|picardie"),
-        ("Pays de la Loire", 11, "pays loire"),
-        ("Île-de-France", 8, "ile de france|region parisienne"),
-        ("Centre-Val de Loire", 6, "centre|centre val de loire"),
-    ]),
-    ("Quel type de bagage les Français préfèrent-ils pour les vacances d’été ? (OpinionWay, 2025)", "https://www.opinion-way.com/wp-content/uploads/2025/07/OpinionWay-pour-Amazon-Les-Francais-et-leurs-bagages-pour-lete-Juin-2025.pdf#page=12", [
-        ("Valise rigide", 53, "valise dure|valise rigide a roulettes"),
-        ("Valise souple", 30, "valise en tissu|valise souple a roulettes"),
-        ("Sac de sport", 28, "sac sport|duffle bag|sac de voyage souple"),
-        ("Sac à dos", 24, "sac a dos de randonnee|sac randonnee"),
-    ]),
-    ("Quel dessert les Français préfèrent-ils en été ? Retrouvez l’un des quatre premiers. (YouGov, 2024)", "https://www.marmiton.org/de-tous-les-jours/ce-dessert-est-de-loin-le-prefere-des-francais-en-ete-et-voici-duquel-il-s-agit-s4091566.html", [
-        ("Glace", 35, "glaces|creme glacee|sorbet"),
-        ("Salade de fruits", 20, "salade fruit|salade de fruit"),
-        ("Tiramisu", 6, "tiramissou"),
-        ("Tarte aux fraises", 6, "tarte fraises|tarte a la fraise"),
-    ]),
-    ("Quel plat représente le mieux la France dans le monde, selon les Français ? (Ipsos bva, 2026)", "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-03/Enqu%C3%AAte%20Ipsos%20bva%20les%20Fran%C3%A7ais%20et%20la%20gastronomie%202026.pdf#page=5", [
-        ("Bœuf bourguignon", 46, "boeuf bourguignon|bourguignon"),
-        ("Cassoulet", 27, "cassoulet toulousain"),
-        ("Blanquette", 23, "blanquette de veau"),
-        ("Escargots", 18, "escargot|escargots de bourgogne"),
-        ("Raclette", 18, "fromage a raclette"),
-        ("Crêpes et galettes", 17, "crepe|crepes|galette|galettes"),
-        ("Confit de canard", 17, "confit canard"),
-        ("Choucroute", 15, "choucroute garnie"),
-        ("Gratin dauphinois", 13, "gratin de pommes de terre"),
-        ("Pot-au-feu", 13, "pot au feu"),
-        ("Fondue savoyarde", 12, "fondue"),
-        ("Coq au vin", 12, "coq vin"),
-        ("Quiche lorraine", 11, "quiche"),
-        ("Bouillabaisse", 10, "bouillabaisse marseillaise"),
-        ("Ratatouille", 9, "ratatouille nicoise"),
-        ("Tartiflette", 9, "tartiflette savoyarde"),
-        ("Œufs mayonnaise", 7, "oeuf mayo|oeufs mayo"),
-        ("Moules marinières", 6, "moules marinieres"),
-        ("Soupe à l’oignon", 5, "soupe oignon"),
-        ("Salade niçoise", 4, "salade nicoise"),
-        ("Carbonade flamande", 4, "carbonnade flamande"),
-        ("Tête de veau", 3, "tete veau"),
-        ("Steak tartare", 3, "tartare"),
-    ]),
+  [
+    "Citez une activité prévue pour la Saint-Valentin.",
+    "https://yougov.com/fr-fr/articles/51555-saint-valentin-2025-quels-cadeaux-activites-et-budgets-prevoient-les-francais",
+    [
+      [
+        "Restaurant",
+        45,
+        "resto|dîner au restaurant"
+      ],
+      [
+        "Cuisiner",
+        31,
+        "repas maison|cuisine"
+      ],
+      [
+        "Film",
+        17,
+        "regarder un film"
+      ],
+      [
+        "Livraison",
+        14,
+        "commander à manger"
+      ],
+      [
+        "Cinéma",
+        11,
+        "ciné"
+      ]
+    ]
+  ],
+  [
+    "Citez une des trois enseignes ayant les plus forts taux de fans dans le classement EY 2025.",
+    "https://www.ey.com/fr_fr/newsroom/2025/04/laureats-des-enseignes-preferees-des-francais-de-l-annee-2025",
+    [
+      [
+        "Action",
+        49,
+        "action"
+      ],
+      [
+        "Leroy-Merlin",
+        40,
+        "leroy merlin"
+      ],
+      [
+        "Decathlon",
+        36,
+        "décathlon"
+      ]
+    ]
+  ],
+  [
+    "Citez l'un des trois métiers qui font le plus rêver les adolescents interrogés.",
+    "https://www.cdn.acadomia.fr/docs/info_rtl_03102024.pdf#page=1",
+    [
+      [
+        "Vétérinaire",
+        8,
+        "veto|vétérinaire"
+      ],
+      [
+        "Médecin",
+        6,
+        "docteur"
+      ],
+      [
+        "Ingénieur",
+        5,
+        "ingenieur"
+      ]
+    ]
+  ],
+  [
+    "Citez un plat traditionnel français apprécié des personnes interrogées.",
+    "https://www.epicurien.be/magazine/materiel/cocottes/marche-cocotte-chiffres.html",
+    [
+      [
+        "Bourguignon",
+        39,
+        "boeuf bourguignon|bœuf bourguignon"
+      ],
+      [
+        "Cassoulet",
+        31,
+        "cassoulet"
+      ],
+      [
+        "Blanquette",
+        22,
+        "blanquette de veau"
+      ],
+      [
+        "Confit",
+        20,
+        "confit de canard"
+      ],
+      [
+        "Choucroute",
+        17,
+        "choucroute"
+      ],
+      [
+        "Crêpes",
+        17,
+        "crêpe|galette|galettes"
+      ]
+    ]
+  ]
 ]
+
 goal = 100
 
 def final_action(s,a):
