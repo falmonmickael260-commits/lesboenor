@@ -1,4 +1,4 @@
-"""Édition du 2 décembre 2026 : 40 questions, sondages 2020–2026.
+"""Édition du 3 décembre 2026 : 16 questions, sondages 2024–2026.
 Les points reprennent les pourcentages publiés, sans normalisation.
 Six réponses retenues par manche ; les éventuels ex æquo à la limite sont documentés.
 Les intitulés courts et synonymes sont adaptés au format du jeu.
